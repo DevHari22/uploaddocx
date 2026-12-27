@@ -1,0 +1,58 @@
+import type { Lesson, LearnPart, Question } from "@/lib/types";
+import * as a from "./learn-1";
+import * as b from "./learn-2";
+import { scenes } from "./scenes";
+
+const lesson = (id: string, title: string, pages: string, minutes: number, learn: LearnPart[], activity: [string, string, string], practice: Question[]): Lesson =>
+  ({ id: `matter-${id}`, title, pages, minutes, learn, another: { scenes: scenes[id], activity: { type: activity[0], title: activity[1], prompt: activity[2] } }, practice });
+
+export const lessons: Lesson[] = [
+  lesson("particles", "Matter and its particles", "46–47", 11, a.particles, ["heat-box", "Heat the ice", "Move the temperature. Watch what the water particles do."], [
+    { id: "matter-pa-p1", type: "choice", prompt: "Which of these is not matter?", options: ["Air in a balloon", "A shadow", "A drop of honey"], answer: 1, hint: "Which one has no mass?", explain: "A shadow has no mass and fills no space. It is only a place where light does not reach." },
+    { id: "matter-pa-p2", type: "choice", prompt: "Two hydrogen atoms and one oxygen atom join together. What do they make?", options: ["An ion", "One atom of water", "One molecule of water"], answer: 2, hint: "Atoms that join make a …", explain: "They make one molecule of water. Water has no atom of its own." },
+    { id: "matter-pa-p3", type: "blank", prompt: "An atom that carries a charge is called an ______.", accept: ["ion", "an ion", "ions"], show: "ion", hint: "It has three letters.", explain: "A charged atom, or a charged group of atoms, is an ion." },
+    { id: "matter-pa-p4", type: "choice", prompt: "You put a stone into a glass that is full of water. Some water spills. What does this show?", options: ["Matter occupies space", "Stone is made of water", "Water has no mass"], answer: 0, hint: "The stone needs room.", explain: "The stone takes up space, so some water must leave the glass." },
+  ]),
+  lesson("past", "How symbols began", "47", 9, a.past, ["old-symbols", "From picture to letter", "Choose a substance. See how Dalton drew it and how we write it now."], [
+    { id: "matter-ps-p1", type: "choice", prompt: "Who first used letters of the alphabet as symbols, in 1813?", options: ["John Dalton", "Berzelius", "The alchemists"], answer: 1, hint: "His name starts with B.", explain: "Berzelius replaced drawings with letters. Our system comes from his idea." },
+    { id: "matter-ps-p2", type: "choice", prompt: "In Dalton’s system, a black circle touching an empty circle means", options: ["carbon joined with oxygen", "hydrogen joined with oxygen", "copper joined with lead"], answer: 0, hint: "Black is carbon. Empty is …", explain: "Black is carbon and empty is oxygen, so it is carbonic oxide (carbon monoxide)." },
+    { id: "matter-ps-p3", type: "blank", prompt: "The old work of trying to turn cheap metals into gold is called ______.", accept: ["alchemy", "alchemi"], show: "alchemy", hint: "The people were called alchemists.", explain: "It is alchemy. The people who did it were alchemists." },
+    { id: "matter-ps-p4", type: "match", prompt: "Join each name with its symbols.", left: ["Greeks", "Dalton", "Berzelius"], right: ["Circles with marks", "Letters", "Triangles"], answer: [2, 0, 1], explain: "The Greeks drew triangles, Dalton drew circles, and Berzelius used letters." },
+  ]),
+  lesson("symbols", "Writing symbols today", "47–49", 14, a.symbols, ["memory", "The memory game", "Open two cards. Find the name and its symbol."], [
+    { id: "matter-sy-p1", type: "choice", prompt: "Which symbol is written correctly for calcium?", options: ["CA", "ca", "Ca"], answer: 2, hint: "First letter capital, second letter small.", explain: "Ca is correct: a capital C and a small a." },
+    { id: "matter-sy-p2", type: "match", prompt: "Join each element with its symbol.", left: ["Sodium", "Iron", "Gold", "Potassium"], right: ["Fe", "K", "Na", "Au"], answer: [2, 0, 3, 1], explain: "They come from the old names natrium, ferrum, aurum and kalium." },
+    { id: "matter-sy-p3", type: "choice", prompt: "Magnesium is Mg. Why is manganese not Ma?", options: ["Ma is hard to write", "Both names begin with Ma, so a different letter is used", "Manganese is a non-metal"], answer: 1, hint: "Compare the first two letters of both names.", explain: "Both begin with M and a. So each symbol uses a letter that the other name does not share there: Mg and Mn." },
+    { id: "matter-sy-p4", type: "blank", prompt: "Lead was called plumbum. Its symbol is ______.", accept: ["pb"], show: "Pb", hint: "Use the P and the b of plumbum.", explain: "The symbol of lead is Pb." },
+  ]),
+  lesson("metals", "Properties of metals", "49–50", 14, a.metals, ["test-lab", "Test the samples", "Choose a sample and a test. See if it behaves like a metal."], [
+    { id: "matter-me-p1", type: "choice", prompt: "A silver bar is pulled into a very thin thread for a silk saree. Which property is used?", options: ["Ductility", "Lustre", "Sonority"], answer: 0, hint: "Making a wire or a thread.", explain: "Pulling a metal into a thin wire is ductility." },
+    { id: "matter-me-p2", type: "match", prompt: "Join each property with its meaning.", left: ["Malleability", "Ductility", "Tensile strength", "Sonorous"], right: ["Rings when hit", "Becomes a sheet", "Bears a pull", "Becomes a wire"], answer: [1, 3, 2, 0], explain: "Hammer for a sheet, pull for a wire. Tensile strength bears a pull, and a sonorous thing rings." },
+    { id: "matter-me-p3", type: "choice", prompt: "Which metal could melt in your warm hand?", options: ["Iron", "Gallium", "Copper"], answer: 1, hint: "It melts just above room temperature.", explain: "Gallium melts at about 30°C, and your hand is warmer than that." },
+    { id: "matter-me-p4", type: "choice", prompt: "Why are cooking pans made of metal but their handles of plastic or wood?", options: ["Metal carries heat well, plastic and wood do not", "Plastic is heavier than metal", "Metal cannot be shaped into a handle"], answer: 0, hint: "Which part should get hot, and which should not?", explain: "The pan must carry heat to the food. The handle must not carry it to your hand." },
+  ]),
+  lesson("nonmetals", "Properties of non-metals", "51", 12, b.nonmetals, ["mystery", "Which group am I?", "Open the clues one by one. Decide as early as you can."], [
+    { id: "matter-no-p1", type: "choice", prompt: "A yellow solid breaks into powder when it is hammered and does not conduct. It is most likely", options: ["copper", "sulphur", "gold"], answer: 1, hint: "Brittle and does not conduct: metal or non-metal?", explain: "It is brittle and does not conduct, so it is a non-metal. Yellow sulphur fits." },
+    { id: "matter-no-p2", type: "blank", prompt: "The non-metal that is a liquid at room temperature is ______.", accept: ["bromine", "br"], show: "bromine", hint: "Its symbol is Br.", explain: "Bromine is the liquid non-metal." },
+    { id: "matter-no-p3", type: "choice", prompt: "Which is the hardest substance found in nature?", options: ["Iron", "Graphite", "Diamond"], answer: 2, hint: "It is a form of carbon used in jewels.", explain: "Diamond is a non-metal, yet it is the hardest natural substance." },
+    { id: "matter-no-p4", type: "choice", prompt: "Solid non-metals are brittle. What does brittle mean?", options: ["It breaks when hit", "It bends easily", "It shines"], answer: 0, hint: "Think of a chalk piece that falls down.", explain: "A brittle thing breaks into pieces when it is hit." },
+  ]),
+  lesson("uses", "Uses, and the metalloids", "51–52", 13, b.uses, ["right-job", "The right element for the job", "Choose the best element for each job."], [
+    { id: "matter-us-p1", type: "match", prompt: "Join each element with its use.", left: ["Copper", "Mercury", "Chlorine", "Silicon"], right: ["Thermometers", "Electronic devices", "Electric wires", "Making water safe"], answer: [2, 0, 3, 1], explain: "Copper conducts, mercury expands evenly, chlorine kills germs, and silicon is a semiconductor." },
+    { id: "matter-us-p2", type: "choice", prompt: "Which set has only metalloids?", options: ["Boron, silicon, germanium", "Iron, silicon, oxygen", "Carbon, sulphur, chlorine"], answer: 0, hint: "Page 52 lists seven metalloids.", explain: "Boron, silicon and germanium are all metalloids." },
+    { id: "matter-us-p3", type: "blank", prompt: "Silicon and germanium conduct only under certain conditions. They are called ______.", accept: ["semiconductors", "semiconductor", "semi conductors", "semi conductor", "semi-conductors", "semi-conductor"], show: "semiconductors", hint: "“Semi” means half.", explain: "They are semiconductors. Phones and computers need them." },
+    { id: "matter-us-p4", type: "choice", prompt: "Why are planes made with aluminium and not only with iron?", options: ["Aluminium is lighter", "Aluminium is a non-metal", "Iron cannot be cut"], answer: 0, hint: "A plane must lift itself.", explain: "Aluminium is light. Its alloy with magnesium is also strong." },
+  ]),
+  lesson("compounds", "Compounds", "52–53", 12, b.compounds, ["build", "Build a molecule", "Add atoms. See which substance you have made."], [
+    { id: "matter-co-p1", type: "choice", prompt: "Which of these is a compound?", options: ["Oxygen", "Iron", "Carbon dioxide"], answer: 2, hint: "It must have two different elements.", explain: "Carbon dioxide has carbon and oxygen. The other two are elements." },
+    { id: "matter-co-p2", type: "number", prompt: "In water the mass of oxygen to hydrogen is 8 : 1. How much oxygen joins with 2 g of hydrogen?", answer: 16, unit: "g", hint: "For 1 g of hydrogen you need 8 g of oxygen.", explain: "2 × 8 = 16 g of oxygen." },
+    { id: "matter-co-p3", type: "choice", prompt: "Which pair of compounds is organic?", options: ["Protein and carbohydrate", "Chalk and baking powder", "Sand and salt"], answer: 0, hint: "Which come from plants and animals?", explain: "Proteins and carbohydrates come from living things." },
+    { id: "matter-co-p4", type: "match", prompt: "Join each compound with its elements.", left: ["Sand", "Methane", "Ammonia", "Hydrochloric acid"], right: ["Carbon, hydrogen", "Hydrogen, chlorine", "Silicon, oxygen", "Nitrogen, hydrogen"], answer: [2, 0, 3, 1], explain: "They are all in the three tables on page 53." },
+  ]),
+  lesson("daily", "Compounds in daily life", "54–55, 58", 13, b.daily, ["lime", "The lime family", "Heat it or add water. Follow the change from stone to white wash."], [
+    { id: "matter-da-p1", type: "choice", prompt: "Which one do you put in a cake?", options: ["Washing soda", "Baking soda", "Quick lime"], answer: 1, hint: "Its name tells you.", explain: "Baking soda (sodium bicarbonate) makes the cake rise. Washing soda is for clothes." },
+    { id: "matter-da-p2", type: "match", prompt: "Join each common name with its chemical name.", left: ["Table salt", "Lime stone", "Quick lime", "Sugar"], right: ["Calcium oxide", "Sucrose", "Sodium chloride", "Calcium carbonate"], answer: [2, 3, 0, 1], explain: "Check them again in the table on page 54." },
+    { id: "matter-da-p3", type: "blank", prompt: "A substance that keeps food from spoiling is called a ______.", accept: ["preservative", "preservatives", "food preservative"], show: "preservative", hint: "It preserves the food.", explain: "It is a preservative. Salt does this for fish." },
+    { id: "matter-da-p4", type: "choice", prompt: "Which state of matter has a definite volume but no definite shape?", options: ["Solid", "Liquid", "Gas"], answer: 1, hint: "One litre of it stays one litre in any vessel.", explain: "A liquid keeps its volume and takes the shape of its vessel." },
+  ]),
+];
